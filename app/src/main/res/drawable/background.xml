@@ -5,8 +5,6 @@
         android:angle="140"
         android:startColor="@color/black"
         android:centerColor="@color/black"
-        android:endColor="@color/pink"
-
-        />
+        android:endColor="@color/pink" />
 
 </shape>
