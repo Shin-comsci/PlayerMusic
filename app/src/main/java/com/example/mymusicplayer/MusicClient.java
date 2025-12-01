@@ -9,10 +9,8 @@ import java.nio.charset.StandardCharsets;
 
 public class MusicClient {
 
-    // simple search with offset support
     public String searchSongs(String term, int limit, int offset) throws Exception {
         if (term == null) term = "";
-        // use a generic short term if empty to get broad results
         if (term.trim().isEmpty()) term = "a";
         String encoded = URLEncoder.encode(term, StandardCharsets.UTF_8.name());
         String urlStr = "https://itunes.apple.com/search?term=" + encoded +
@@ -34,7 +32,6 @@ public class MusicClient {
         }
     }
 
-    // backward compatible
     public String searchSongs(String term, int limit) throws Exception {
         return searchSongs(term, limit, 0);
     }

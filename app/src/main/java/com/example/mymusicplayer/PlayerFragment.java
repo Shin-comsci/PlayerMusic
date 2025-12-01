@@ -38,7 +38,7 @@ public class PlayerFragment extends Fragment {
     private ArrayList<String> titles;
     private ArrayList<String> artists;
     private ArrayList<String> artworks;
-    private int currentIndexOriginal = 0; // index in original lists
+    private int currentIndexOriginal = 0;
 
     private MediaPlayer mediaPlayer;
     private Handler handler = new Handler(Looper.getMainLooper());
@@ -48,13 +48,12 @@ public class PlayerFragment extends Fragment {
     private SeekBar seekBar;
     private TextView tvTitle, tvArtist, tvDuration;
 
-    // play order management
     private ArrayList<Integer> playOrder = new ArrayList<>();
-    private int playPos = 0; // position in playOrder
+    private int playPos = 0;
     private boolean shuffleEnabled = false;
     private boolean nextEnabled = false;
     private boolean prevEnabled = false;
-    private boolean loopEnabled = false; // repeat all when reaching end
+    private boolean loopEnabled = false;
 
     public static PlayerFragment newInstance(ArrayList<String> urls,
                                              ArrayList<String> titles,
@@ -170,13 +169,13 @@ public class PlayerFragment extends Fragment {
 
     private void updateToggleTint(ImageView iv, boolean enabled) {
         int onColor = Color.WHITE;
-        int offColor = Color.parseColor("#FFFFFF"); // dim when disabled
+        int offColor = Color.parseColor("#FFFFFF");
         ImageViewCompat.setImageTintList(iv, ColorStateList.valueOf(enabled ? onColor : offColor));
     }
 
 private void loadArtworkIntoImageView(String imgArtwork) {
-        int placeholder = R.drawable.ic_launcher_background; // replace with your placeholder
-        int errorDrawable = R.drawable.ic_launcher_background; // replace with your error drawable
+        int placeholder = R.drawable.ic_launcher_background;
+        int errorDrawable = R.drawable.ic_launcher_background;
 
         if (imgArtwork == null || imgArtwork.trim().isEmpty()) {
             ivArtwork.setImageResource(placeholder);
@@ -195,21 +194,18 @@ private void loadArtworkIntoImageView(String imgArtwork) {
             return;
         }
 
-        // Numeric string -> resource id
         try {
             int resId = Integer.parseInt(imgArtwork);
             ivArtwork.setImageResource(resId);
             return;
         } catch (NumberFormatException ignored) {}
 
-        // Drawable resource name
         int resIdByName = getResources().getIdentifier(imgArtwork, "drawable", requireContext().getPackageName());
         if (resIdByName != 0) {
             ivArtwork.setImageResource(resIdByName);
             return;
         }
 
-        // Fallback: attempt to load with Picasso (handles file paths / content URIs)
         Picasso.get()
                 .load(imgArtwork)
                 .placeholder(placeholder)
@@ -250,7 +246,6 @@ private void loadArtworkIntoImageView(String imgArtwork) {
                 playPos = 0;
                 playAtPlayPos();
             } else {
-                // reached end; stop playback
                 if (mediaPlayer != null) {
                     mediaPlayer.pause();
                     mediaPlayer.seekTo(mediaPlayer.getDuration());
@@ -270,7 +265,6 @@ private void loadArtworkIntoImageView(String imgArtwork) {
                 playPos = playOrder.size() - 1;
                 playAtPlayPos();
             } else {
-                // restart current track
                 if (mediaPlayer != null && isPrepared) {
                     mediaPlayer.seekTo(0);
                 }
@@ -297,7 +291,6 @@ private void loadArtworkIntoImageView(String imgArtwork) {
                 updateSeekBar();
             });
             mediaPlayer.setOnCompletionListener(mp -> {
-                // when a track completes, move to next (or loop)
                 playNext();
             });
             mediaPlayer.prepareAsync();
